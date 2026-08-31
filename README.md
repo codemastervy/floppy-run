@@ -20,6 +20,24 @@ anything else, you can build it yourself.** See [Building it](#building-it).
 
 ---
 
+## What it looks like
+
+| | |
+|:--:|:--:|
+| ![Main menu](screenshots/01-main-menu.png) | ![Rules and bugs](screenshots/02-rules.png) |
+| **Main menu.** The title text swivels around a circle in 3D, on a 2D game's UI, and spends half its time facing away from you. | **Rules/Bugs.** Rule 1 is "Don't touch anythng black". The bugs section is a list of things I knew were broken and shipped anyway. |
+| ![Tutorial menu](screenshots/03-tutorial-menu.png) | ![Tutorial level](screenshots/04-tutorial-level.png) |
+| **Tutorial menu.** Complete with a link to a tutorial website and a plea to subscribe to my YouTube channel. | **Tutorial level.** You, a floppy disk, on a white platform. |
+| ![Level 1](screenshots/05-level-1.png) | ![Running](screenshots/06-level-1-running.png) |
+| **Level 1.** Note the black spike on the right. See rule 1. | **Running.** Press space once and you keep going. Now it's a timing problem. |
+
+![Death screen](screenshots/07-death.png)
+
+**The death screen**, after five deaths. The typography is doing a lot of work
+here.
+
+---
+
 ## What it actually is
 
 You are a floppy disk. You run and jump through a corrupted-computer world,
@@ -112,15 +130,6 @@ Unity regenerates them.
 
 **You are welcome to build this for any platform you like** — Windows, Linux,
 WebGL, whatever. See [LICENSE](LICENSE) for what you can do with the result.
-
-### Or build it in CI
-
-There are GitHub Actions workflows in
-[`.github/workflows/`](.github/workflows/README.md) that build Windows and macOS
-on GitHub's machines and attach both to a release — no Unity install needed on
-your own computer. They need a free Unity Personal licence added as a repository
-secret; the setup is written up in
-[`.github/workflows/README.md`](.github/workflows/README.md).
 
 ## Fixes since 2023
 
