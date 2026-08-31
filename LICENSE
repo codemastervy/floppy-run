@@ -8,13 +8,18 @@ You are permitted to:
   * Download and run the provided game builds for personal, non-commercial
     play.
   * View and read the source code and artwork in this repository.
+  * Download the Unity project, open it in the Unity editor, and compile it
+    for any platform you like, for your own personal, non-commercial use.
+    Porting it to a platform the author never built for is expressly fine.
 
 You are NOT permitted to:
 
-  * Copy, reproduce, or redistribute this game, its source code, its
-    artwork, its audio, or any part of it, in whole or in part.
+  * Redistribute this game, its source code, its artwork, its audio, or any
+    part of it, in whole or in part. This includes builds you compiled
+    yourself — you may make them, but please ask before handing them out.
   * Modify, adapt, translate, remix, or create derivative works from any
-    part of it.
+    part of it. Changes needed purely to make it compile on your target
+    platform are fine; changing the game is not.
   * Republish or re-upload it anywhere, including mirrors, asset packs,
     game portals, app stores, or other code-hosting sites.
   * Use any part of it in another project, commercial or otherwise.

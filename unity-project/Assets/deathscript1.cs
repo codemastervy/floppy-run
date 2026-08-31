@@ -11,6 +11,20 @@ public class deathscript1 : MonoBehaviour
 
     public List<AudioClip> audioMessages; // List of audio messages to play
 
+    private void Awake()
+    {
+        // deathCount is static so it keeps counting as the player respawns
+        // within one attempt at a level. It also used to survive *loading a new
+        // level*, so once it reached five the game sent the player to the death
+        // scene on every hazard from then on, in every level, and could not be
+        // finished without quitting the app.
+        //
+        // Every hazard in a level runs Awake when that level loads and before
+        // any collision can happen, so zeroing here gives each attempt a fresh
+        // five lives - including when the same level is restarted after dying.
+        deathCount = 0;
+    }
+
     private void OnCollisionEnter2D(Collision2D other)
     {
         if (other.gameObject.CompareTag("Player"))

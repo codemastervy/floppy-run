@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class FPScounter : MonoBehaviour
+public class Fpscounter : MonoBehaviour
 {
     private float deltaTime = 0.0f;
     private GUIStyle style;

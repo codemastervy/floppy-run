@@ -13,9 +13,10 @@ Google Drive folder.
 Apple Silicon). It's ad-hoc signed, not notarised, so right-click → **Open** the
 first time or macOS will refuse to launch it.
 
-No Windows build for now: the only one that survived is a truncated upload
-missing its compiled code, so it won't run. The source here builds one if you
-have Unity 2021.3.15f1.
+**No Windows build for now** — the only one that survived is a truncated upload
+missing its compiled code. But the full Unity project is here and it opens
+straight into the editor, so **if you want it on Windows, Linux, WebGL or
+anything else, you can build it yourself.** See [Building it](#building-it).
 
 ---
 
@@ -56,9 +57,10 @@ no reason for this. I thought it was a good idea at the time.
 ## Things I remember being proud of
 
 - **The death counter is a `static int`.** It survives scene loads, which is how
-  the five-strikes rule works across restarts. It also never resets while the
-  process is alive, which is a bug, but it's a bug that makes the game harder,
-  so.
+  the five-strikes rule works. It also never reset while the process was alive,
+  so after five deaths *every* hazard sent you to the death scene forever and
+  the game could not be finished without quitting the app. That one is fixed
+  now — see [Fixes](#fixes-since-2023).
 - **Death plays a random voice line** from a list of audio clips, so dying feels
   like being heckled.
 - **`ResetPlayer2.cs`** binds Ctrl/Cmd+R to teleport back to the start, because
@@ -86,14 +88,51 @@ The C# is all flat in `Assets/*.cs` — twenty scripts named things like `t.cs`,
 the `t` scripts loads exactly one scene when a button is clicked. I did not know
 about parameters yet.
 
-## Opening the project
+## Building it
 
-Built with **Unity 2021.3.15f1**. Open `unity-project/` in Unity Hub with that
-version (or let Hub upgrade it and accept that things may shift). The build
-scene order is already set in `ProjectSettings/EditorBuildSettings.asset`.
+The project opens straight into Unity — nothing to restore, no missing
+packages, no setup steps.
 
-`Library/`, `Logs/`, `obj/` and `UserSettings/` are not committed — Unity
-regenerates them on first open, which takes a minute or two.
+1. Grab the project. Either clone this repo, or download
+   `FloppyRun-unity-project.zip` from the
+   [latest release](../../releases/latest) and unzip it.
+2. Install **Unity 2021.3.15f1** via Unity Hub. Newer 2021.3.x patch versions
+   open it fine; much newer major versions will upgrade the project and may
+   shift things around.
+3. Add the `unity-project` folder in Unity Hub and open it. First open takes a
+   minute or two while Unity regenerates `Library/`.
+4. **File → Build Settings**, pick your platform, **Build**.
+
+The scene list and their order are already set in
+`ProjectSettings/EditorBuildSettings.asset`, so the build starts on the main
+menu and the level flow works without you configuring anything.
+
+`Library/`, `Logs/`, `obj/` and `UserSettings/` are deliberately not committed —
+Unity regenerates them.
+
+**You are welcome to build this for any platform you like** — Windows, Linux,
+WebGL, whatever. See [LICENSE](LICENSE) for what you can do with the result.
+
+## Fixes since 2023
+
+The 2023 coursework code is preserved as-is apart from four things that stopped
+it working properly. Everything else — the naming, the structure, the twenty
+scripts called `t1` through `t3` — is untouched.
+
+- **`deathscript1.cs` — the game became unwinnable after five deaths.**
+  `deathCount` is `static`, which is how the count survives the respawn, but it
+  never reset. Once it hit five, every later hazard collision loaded the death
+  scene immediately, in every level — including after restarting — until you
+  quit the app. It now zeroes in `Awake()`, which every hazard runs when a level
+  loads and before any collision is possible, so each attempt gets a fresh five
+  lives.
+- **`pp.cs` declared `class PipeScreenSaver`**, `Assets/Fpscounter.cs` declared
+  `class FPScounter`, and `Assets/livestest.cs` declared `class livetest`. Unity
+  requires a `MonoBehaviour`'s class name to match its filename, so all three
+  were invisible to the editor and threw errors on open. Classes renamed to
+  match their files. None of the three is referenced by any scene, so this
+  changes nothing about how the game plays — it just makes the project open
+  clean.
 
 ## Credits
 

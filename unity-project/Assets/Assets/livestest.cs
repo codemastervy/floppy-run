@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class livetest : MonoBehaviour
+public class livestest : MonoBehaviour
 {
     public int startingLives = 3;
     public Text livesText;

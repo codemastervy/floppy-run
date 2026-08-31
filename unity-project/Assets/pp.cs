@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PipeScreenSaver : MonoBehaviour
+public class pp : MonoBehaviour
 {
     public float rotationSpeed = 30f;
     public float curveIntensity = 0.2f;
