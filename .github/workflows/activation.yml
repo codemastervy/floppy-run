@@ -3,9 +3,13 @@
 #
 #   Actions tab -> "1. Request Unity licence file" -> Run workflow
 #
-# When it finishes, download the artifact it produced, then follow the
-# instructions in .github/workflows/README.md to turn it into a UNITY_LICENSE
-# secret. After that you never need this workflow again.
+# GameCI's old unity-request-activation-file action was retired, so this runs
+# the Unity editor directly in GameCI's container image and asks it for a
+# manual activation file. That keeps the whole process on GitHub's machines -
+# you never install Unity locally.
+#
+# When it finishes, download the artifact it produced, then follow
+# .github/workflows/README.md to turn it into a UNITY_LICENSE secret.
 name: 1. Request Unity licence file
 
 on:
@@ -15,16 +19,26 @@ jobs:
   activation:
     name: Create activation file
     runs-on: ubuntu-latest
+    container:
+      image: unityci/editor:2021.3.15f1-base-3
     steps:
-      - name: Request the .alf activation file
-        id: getManualLicenseFile
-        uses: game-ci/unity-request-activation-file@v2
-        with:
-          unityVersion: 2021.3.15f1
+      - name: Ask Unity for a manual activation file
+        run: |
+          # Unity exits non-zero after writing the .alf, which is expected.
+          unity-editor \
+            -logFile /dev/stdout \
+            -batchmode \
+            -nographics \
+            -quit \
+            -createManualActivationFile || true
+
+          echo "--- files produced ---"
+          ls -la ./*.alf
 
       - name: Upload it as an artifact
         uses: actions/upload-artifact@v4
         with:
           name: Unity-activation-file
-          path: ${{ steps.getManualLicenseFile.outputs.filePath }}
+          path: ./*.alf
           retention-days: 7
+          if-no-files-found: error
