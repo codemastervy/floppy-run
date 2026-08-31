@@ -9,7 +9,13 @@ at Yoobee. It was my first real game.
 It is not good. That is fine. It's here so it exists somewhere other than a
 Google Drive folder.
 
-**[⬇ Download and play it →](../../releases/latest)** — Mac and Windows builds.
+**[⬇ Download and play it →](../../releases/latest)** — macOS build (Intel and
+Apple Silicon). It's ad-hoc signed, not notarised, so right-click → **Open** the
+first time or macOS will refuse to launch it.
+
+No Windows build for now: the only one that survived is a truncated upload
+missing its compiled code, so it won't run. The source here builds one if you
+have Unity 2021.3.15f1.
 
 ---
 
