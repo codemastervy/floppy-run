@@ -113,6 +113,15 @@ Unity regenerates them.
 **You are welcome to build this for any platform you like** — Windows, Linux,
 WebGL, whatever. See [LICENSE](LICENSE) for what you can do with the result.
 
+### Or build it in CI
+
+There are GitHub Actions workflows in
+[`.github/workflows/`](.github/workflows/README.md) that build Windows and macOS
+on GitHub's machines and attach both to a release — no Unity install needed on
+your own computer. They need a free Unity Personal licence added as a repository
+secret; the setup is written up in
+[`.github/workflows/README.md`](.github/workflows/README.md).
+
 ## Fixes since 2023
 
 The 2023 coursework code is preserved as-is apart from four things that stopped

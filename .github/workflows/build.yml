@@ -1,0 +1,101 @@
+---
+# Builds Floppy Run for Windows and macOS on GitHub's machines and attaches
+# both to a release. Nothing is built or stored on anyone's own computer.
+#
+# Needs these repository secrets (see .github/workflows/README.md):
+#   UNITY_LICENSE   contents of the .ulf licence file
+#   UNITY_EMAIL     the Unity account email
+#   UNITY_PASSWORD  the Unity account password
+name: 2. Build game
+
+on:
+  workflow_dispatch:
+    inputs:
+      releaseTag:
+        description: "Release tag to attach the builds to"
+        required: true
+        default: "v1.0"
+
+jobs:
+  build:
+    name: Build ${{ matrix.targetPlatform }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        targetPlatform:
+          - StandaloneWindows64
+          - StandaloneOSX
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      # Unity's Library folder is huge and slow to regenerate. Caching it makes
+      # the second and later builds much faster.
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: unity-project/Library
+          key: Library-${{ matrix.targetPlatform }}-${{ hashFiles('unity-project/Assets/**', 'unity-project/Packages/**', 'unity-project/ProjectSettings/**') }}
+          restore-keys: |
+            Library-${{ matrix.targetPlatform }}-
+            Library-
+
+      # The runner only has ~14GB free by default and the Unity image is large.
+      - name: Free up disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          df -h /
+
+      - name: Build with Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 2021.3.15f1
+          targetPlatform: ${{ matrix.targetPlatform }}
+          projectPath: unity-project
+          buildName: Floppy Run
+          allowDirtyBuild: true
+
+      # Unity building a macOS app from Linux does not mark the inner binary
+      # executable, which makes the .app look "damaged" when opened on a Mac.
+      # Restore the bit before zipping, or the download is dead on arrival.
+      - name: Fix macOS executable permissions
+        if: matrix.targetPlatform == 'StandaloneOSX'
+        run: |
+          APP=$(find build/StandaloneOSX -maxdepth 1 -name "*.app" | head -1)
+          echo "Found app bundle: $APP"
+          chmod -R +x "$APP/Contents/MacOS" || true
+          ls -la "$APP/Contents/MacOS"
+
+      - name: Package the build
+        run: |
+          cd build/${{ matrix.targetPlatform }}
+          if [ "${{ matrix.targetPlatform }}" = "StandaloneOSX" ]; then
+            # -y preserves symlinks, which .app bundles rely on
+            zip -qry "../../FloppyRun-mac.zip" . -x '*.DS_Store'
+          else
+            zip -qr "../../FloppyRun-windows.zip" . -x '*.DS_Store'
+          fi
+          cd ../..
+          ls -la FloppyRun-*.zip
+
+      - name: Upload as a workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FloppyRun-${{ matrix.targetPlatform }}
+          path: FloppyRun-*.zip
+          retention-days: 14
+
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.inputs.releaseTag }}" \
+            FloppyRun-*.zip --clobber --repo "${{ github.repository }}"
