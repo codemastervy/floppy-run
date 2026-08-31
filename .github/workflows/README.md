@@ -14,13 +14,26 @@ is fine. Getting one into GitHub takes three steps.
 
 ### Step 1 — generate the activation request
 
+**This has already been run once, and the file is waiting for you.** Open the
+[most recent run of "1. Request Unity licence file"][run], scroll to
+**Artifacts** at the bottom, and download **`Unity-activation-file`**. Unzip it;
+inside is `Unity_v2021.3.15f1.alf`.
+
+[run]: ../../actions/workflows/activation.yml
+
+Artifacts expire after 7 days. To make a fresh one:
+
 1. Go to the repo's **Actions** tab.
 2. Pick **"1. Request Unity licence file"** in the left sidebar.
 3. Click **Run workflow → Run workflow**.
-4. When it finishes (about a minute), open the run and download the
-   **`Unity-activation-file`** artifact from the Artifacts section at the
-   bottom.
-5. Unzip it. Inside is a file ending in **`.alf`**.
+4. Wait about three minutes — most of it is pulling the Unity container image.
+5. Download the `Unity-activation-file` artifact and unzip it.
+
+> GameCI's old `unity-request-activation-file` action was retired upstream, so
+> this workflow runs the Unity editor directly in GameCI's container image with
+> `-createManualActivationFile`. Unity's own docs tell you to generate this file
+> from Unity Hub on your own computer; doing it in CI means you never have to
+> install anything locally.
 
 ### Step 2 — swap the `.alf` for a `.ulf`
 
