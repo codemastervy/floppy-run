@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Compiles the 2026 script against Unity's own API and tests its timer. Run: dotnet run (in this folder) -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <LangVersion>9</LangVersion>
+    <NoWarn>CS8981</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../unity-project/Assets/extras.cs;../unity-project/Assets/deathscript1.cs;../unity-project/Assets/UrlButton.cs;../unity-project/Assets/Adbutton.cs;../unity-project/Assets/Assets/pmoves.cs" />
+    <PackageReference Include="UnityEngine.Modules" Version="2021.3.33" />
+  </ItemGroup>
+</Project>

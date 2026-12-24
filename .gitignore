@@ -49,3 +49,4 @@ builds/
 # Script tests
 tests/bin/
 tests/obj/
+!tests/tests.csproj
