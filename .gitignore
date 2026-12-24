@@ -45,3 +45,8 @@ desktop.ini
 
 # Playable builds ship as GitHub Releases, not in git history
 builds/
+
+# Script tests
+tests/bin/
+tests/obj/
+!tests/tests.csproj
