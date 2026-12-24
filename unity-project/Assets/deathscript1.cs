@@ -8,6 +8,7 @@ public class deathscript1 : MonoBehaviour
     public GameObject startpoint;
     public GameObject Player;
     private static int deathCount = 0; // Static variable to store the death count
+    public static int LivesLeft { get { return Mathf.Max(0, 5 - deathCount); } }
 
     public List<AudioClip> audioMessages; // List of audio messages to play
 
