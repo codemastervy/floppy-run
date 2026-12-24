@@ -19,7 +19,7 @@ public class UrlButton : MonoBehaviour
             // Make sure the URL starts with "http://" or "https://" to open it correctly
             if (!Url.StartsWith("http://") && !Url.StartsWith("https://"))
             {
-                Url = "http://" + Url;
+                Url = "https://" + Url;
             }
 
             // Open the URL using the Application.OpenURL() method from UnityEngine

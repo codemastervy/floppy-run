@@ -66,11 +66,12 @@ no reason for this. I thought it was a good idea at the time.
 
 | Key | Does |
 |---|---|
-| Arrow keys / A–D | Move |
-| Space | Jump — and on the auto-run levels, the first press starts you running |
+| Space | Jump. The first press starts you running, and you keep running |
 | G | Toggle glide, mid-air |
 | Ctrl+R / Cmd+R | Teleport back to the start of the level |
 | Enter | Dismiss a pop-up |
+| Esc or P | Pause: continue, restart the level or go to the main menu |
+| M | Sound off and on |
 
 ## Things I remember being proud of
 
@@ -114,8 +115,11 @@ packages, no setup steps.
 1. Grab the project. Either clone this repo, or download
    `FloppyRun-unity-project.zip` from the
    [latest release](../../releases/latest) and unzip it.
-2. Install **Unity 2021.3.15f1** via Unity Hub. Newer 2021.3.x patch versions
-   open it fine; much newer major versions will upgrade the project and may
+2. Install **Unity 2021.3.45f2** or a newer 2021.3 version via Unity Hub. The
+   project was made with 2021.3.15f1, but games built with that version have a
+   security hole in Unity itself (CVE-2025-59489: another program on the same
+   computer can make the game run its code). Newer 2021.3.x patch versions open
+   the project fine; much newer major versions will upgrade the project and may
    shift things around.
 3. Add the `unity-project` folder in Unity Hub and open it. First open takes a
    minute or two while Unity regenerates `Library/`.
@@ -133,7 +137,7 @@ WebGL, whatever. See [LICENSE](LICENSE) for what you can do with the result.
 
 ## Fixes since 2023
 
-The 2023 coursework code is preserved as-is apart from four things that stopped
+The 2023 coursework code is preserved as-is apart from a few things that stopped
 it working properly. Everything else — the naming, the structure, the twenty
 scripts called `t1` through `t3` — is untouched.
 
@@ -151,6 +155,17 @@ scripts called `t1` through `t3` — is untouched.
   match their files. None of the three is referenced by any scene, so this
   changes nothing about how the game plays — it just makes the project open
   clean.
+
+- **Links without `http://` or `https://` in front now open with `https://`**
+  (`UrlButton.cs`, `Adbutton.cs`).
+
+## Added in 2026
+
+`Assets/extras.cs` adds a pause menu, mute, a line with lives left, a timer and
+your best time for each level, and makes Ctrl+R / Cmd+R work in every level (two
+of the four never had it). It starts by itself, so the 2023 scenes are unchanged:
+delete that file and the old game is back. `dotnet run --project tests` checks the
+timer without Unity.
 
 ## Credits
 

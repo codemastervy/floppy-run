@@ -29,7 +29,7 @@ public class Adbutton : MonoBehaviour
                 // Make sure the URL starts with "http://" or "https://" to open it correctly
                 if (!selectedUrl.StartsWith("http://") && !selectedUrl.StartsWith("https://"))
                 {
-                    selectedUrl = "http://" + selectedUrl;
+                    selectedUrl = "https://" + selectedUrl;
                 }
 
                 // Open the URL using the Application.OpenURL() method from UnityEngine
