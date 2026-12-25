@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 
 public static class runclock_tests
 {
@@ -57,10 +60,32 @@ public static class runclock_tests
         Same("1:15.3", runclock.Format(75.3f));
     }
 
+    private static string Here([CallerFilePath] string file = "") => Path.GetDirectoryName(file);
+
+    private static void EveryLoadedSceneIsInTheBuild()
+    {
+        string project = Path.Combine(Here(), "..", "unity-project");
+        var scenes = new HashSet<string>();
+        string settings = File.ReadAllText(Path.Combine(project, "ProjectSettings", "EditorBuildSettings.asset"));
+        foreach (Match m in Regex.Matches(settings, @"enabled: 1\s+path: (.+)\.unity"))
+        {
+            if (!File.Exists(Path.Combine(project, m.Groups[1].Value + ".unity"))) throw new Exception("missing " + m.Groups[1].Value);
+            scenes.Add(Path.GetFileName(m.Groups[1].Value));
+        }
+        int loads = 0;
+        foreach (string script in Directory.GetFiles(Path.Combine(project, "Assets"), "*.cs", SearchOption.AllDirectories))
+            foreach (Match m in Regex.Matches(File.ReadAllText(script), "LoadScene\\(\"([^\"]+)\""))
+            {
+                loads++;
+                if (!scenes.Contains(m.Groups[1].Value)) throw new Exception(Path.GetFileName(script) + " loads " + m.Groups[1].Value + ", which is not in the build");
+            }
+        if (loads == 0) throw new Exception("found no scene loads");
+    }
+
     public static int Main()
     {
         int failed = 0;
-        foreach (Action test in new Action[] { FinishingSavesTheBestTime, DyingOrGivingUpSavesNothing, MenusAreNotTimed, TimesReadWell })
+        foreach (Action test in new Action[] { FinishingSavesTheBestTime, DyingOrGivingUpSavesNothing, MenusAreNotTimed, TimesReadWell, EveryLoadedSceneIsInTheBuild })
         {
             saved = new Dictionary<string, float>();
             clock = new runclock((key, none) => saved.TryGetValue(key, out float s) ? s : none, (key, s) => saved[key] = s);
