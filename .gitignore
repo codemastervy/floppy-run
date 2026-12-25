@@ -50,3 +50,6 @@ builds/
 tests/bin/
 tests/obj/
 !tests/tests.csproj
+compile-check/bin/
+compile-check/obj/
+!compile-check/compile.csproj

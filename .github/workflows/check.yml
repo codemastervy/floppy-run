@@ -14,3 +14,4 @@ jobs:
         with:
           persist-credentials: false
       - run: dotnet run --project tests
+      - run: dotnet build compile-check -warnaserror
